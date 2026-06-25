@@ -130,6 +130,16 @@ if __name__ == "__main__":
 
     available_gpus = get_num_devices()
     num_gpu = available_gpus if args.devices is None else args.devices
+    if available_gpus < 1:
+        raise RuntimeError(
+            "No CUDA device is available. This YOLOX training entrypoint requires "
+            "a CUDA-enabled PyTorch build on an NVIDIA GPU machine."
+        )
+    if num_gpu < 1:
+        raise RuntimeError(
+            "YOLOX training requires at least one CUDA device. Do not use '-d 0' "
+            "with this training entrypoint."
+        )
     if num_gpu > available_gpus:
         raise RuntimeError(
             f"Requested {num_gpu} CUDA device(s), but PyTorch sees {available_gpus}. "
