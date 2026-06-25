@@ -1,0 +1,12 @@
+numpy<2
+torch>=1.7
+torchvision
+opencv_python
+loguru
+tqdm
+thop
+ninja
+tabulate
+psutil
+tensorboard
+pycocotools>=2.0.2
